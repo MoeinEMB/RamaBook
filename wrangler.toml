@@ -4,12 +4,16 @@
 name = "ramabook"
 main = "worker/index.js"
 compatibility_date = "2026-01-01"
+keep_vars = true
 
 [assets]
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
 run_worker_first = ["/api/*"]
+
+[vars]
+SITE_URL = "https://ramabook.moeinmo0321.workers.dev"
 
 # Attach D1 ("DB") and R2 ("IMAGES") either in the Cloudflare Dashboard
 # (Settings -> Bindings) OR by uncommenting the blocks below with your real database_id:
