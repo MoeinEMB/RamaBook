@@ -308,3 +308,50 @@ test('POST /api/telegram/webhook enforces secret token and admin authorization',
     globalThis.fetch = originalFetch;
   }
 });
+
+test('worker/index.js routes API endpoints, enforces methods, and delegates frontend routes to ASSETS', async () => {
+  const { default: worker } = await import('../../worker/index.js');
+  const db = createMockDb({
+    all: () => [{ id: 'law', name: 'حقوق' }],
+  });
+  let assetsRequestedPath = '';
+  const env = {
+    DB: db,
+    ASSETS: {
+      async fetch(req: Request) {
+        assetsRequestedPath = new URL(req.url).pathname;
+        return new Response('<html>ok</html>', { status: 200 });
+      },
+    },
+  };
+
+  const majorsRes = await worker.fetch(
+    new Request('https://ramabook.workers.dev/api/majors'),
+    env,
+    undefined
+  );
+  assert.equal(majorsRes.status, 200);
+  assert.deepEqual(await majorsRes.json(), [{ id: 'law', name: 'حقوق' }]);
+
+  const methodRes = await worker.fetch(
+    new Request('https://ramabook.workers.dev/api/majors', { method: 'POST' }),
+    env,
+    undefined
+  );
+  assert.equal(methodRes.status, 405);
+
+  const notFoundApi = await worker.fetch(
+    new Request('https://ramabook.workers.dev/api/unknown'),
+    env,
+    undefined
+  );
+  assert.equal(notFoundApi.status, 404);
+
+  const pageRes = await worker.fetch(
+    new Request('https://ramabook.workers.dev/'),
+    env,
+    undefined
+  );
+  assert.equal(pageRes.status, 200);
+  assert.equal(assetsRequestedPath, '/');
+});

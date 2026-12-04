@@ -24,7 +24,7 @@ npx wrangler login
 npx wrangler d1 create ramabook-db
 ```
 
-مقدار `database_id` نمایش‌داده‌شده را در فایل `wrangler.toml` جایگزین `REPLACE_WITH_YOUR_D1_DATABASE_ID` کنید. سپس جداول و ۸ گروه آموزشی دانشکده علوم اجتماعی را بسازید:
+در صورت تمایل می‌توانید مقدار `database_id` نمایش‌داده‌شده را در فایل `wrangler.toml` (بخش کامنت‌شده `[[d1_databases]]`) وارد کنید یا اتصال آن را مستقیماً در داشبورد کلودفلر (گام ۴) تنظیم نمایید. سپس جداول و ۸ گروه آموزشی دانشکده علوم اجتماعی را بسازید:
 
 ```bash
 npx wrangler d1 execute ramabook-db --remote --file=./db/schema.sql
@@ -40,25 +40,24 @@ npx wrangler r2 bucket create ramabook-covers
 
 ---
 
-## گام ۳: اتصال مخزن GitHub به Cloudflare Pages
+## گام ۳: اتصال مخزن GitHub به Cloudflare Workers
 
 1. پروژه را در مخزن GitHub خود Push کنید.
-2. در داشبورد Cloudflare به مسیر **Workers & Pages → Create → Pages → Connect to Git** بروید و مخزن را انتخاب کنید.
-3. تنظیمات Build را به شکل زیر وارد کنید:
-   - **Framework preset**: `Vite`
+2. در داشبورد Cloudflare به مسیر **Workers & Pages → Create → Import a repository** بروید و مخزن را انتخاب کنید.
+3. تنظیمات Build & Deploy را به شکل زیر نگه دارید:
    - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
+   - **Deploy command**: `npx wrangler deploy`
 
 ---
 
-## گام ۴: اتصال Bindingها و متغیرهای محیطی در Cloudflare Pages
+## گام ۴: اتصال Bindingها و متغیرهای محیطی در Cloudflare
 
-در صفحه پروژه داخل داشبورد Cloudflare به مسیر **Settings → Bindings** بروید و این دو اتصال را برای محیط `Production` اضافه کنید:
+در صفحه پروژه داخل داشبورد Cloudflare به مسیر **Settings → Bindings** بروید و این دو اتصال را اضافه کنید:
 
 - **D1 database**: Variable name = `DB` → Database = `ramabook-db`
 - **R2 bucket**: Variable name = `IMAGES` → Bucket = `ramabook-covers`
 
-سپس در مسیر **Settings → Environment variables** مقادیر زیر را برای `Production` تنظیم کنید:
+سپس در مسیر **Settings → Variables and Secrets** مقادیر زیر را تنظیم کنید:
 
 | نام متغیر | نوع | توضیح |
 | :--- | :--- | :--- |
