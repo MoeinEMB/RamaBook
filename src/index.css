@@ -35,6 +35,11 @@
   scrollbar-width: none;
 }
 
+.touch-scroll-x {
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

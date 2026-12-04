@@ -15,14 +15,12 @@ run_worker_first = ["/api/*"]
 [vars]
 SITE_URL = "https://ramabook.moeinmo0321.workers.dev"
 
-# Attach D1 ("DB") and R2 ("IMAGES") either in the Cloudflare Dashboard
-# (Settings -> Bindings) OR by uncommenting the blocks below with your real database_id:
-#
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "ramabook-db"
-# database_id = "YOUR_D1_DATABASE_ID"
-#
+[[d1_databases]]
+binding = "DB"
+database_name = "ramabook-db"
+database_id = "d1c6d2d3-e9d5-4dcb-8de9-0fa25433e321"
+
+# Attach R2 ("IMAGES") in the Cloudflare Dashboard or uncomment below once created:
 # [[r2_buckets]]
 # binding = "IMAGES"
 # bucket_name = "ramabook-covers"
